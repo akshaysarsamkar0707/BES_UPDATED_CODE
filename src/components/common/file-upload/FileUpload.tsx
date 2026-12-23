@@ -1,0 +1,5 @@
+import type { FileUploadProps } from '@/types/FileUpload.type';
+import { useRef, useState } from 'react';
+import { Button } from '../button/Button';
+import styles from './FileUpload.module.scss';
+export function FileUpload({ onFileSelect, onFilesSelect, disabled, label = 'Upload PDF', multiple, accept = 'application/pdf', maxFileSize, className }: FileUploadProps) { const input = useRef<HTMLInputElement>(null); const [error, setError] = useState(''); return <div className={styles["file-upload"]}><input ref={input} type="file" hidden accept={accept} multiple={multiple} disabled={disabled} onChange={(event) => { const files = Array.from(event.target.files ?? []); event.target.value = ''; if (maxFileSize && files.some((file) => file.size > maxFileSize)) { setError('A selected file exceeds the size limit.'); return; } setError(''); if (files[0]) onFileSelect?.(files[0]); if (files.length) onFilesSelect?.(files); }}/><Button type="button" variant="secondary" className={className} disabled={disabled} onClick={() => input.current?.click()}>{label}</Button>{error && <p className={styles["file-upload--error"]} role="alert">{error}</p>}</div>; }

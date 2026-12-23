@@ -1,0 +1,4 @@
+.ag-grid-table { min-width:0; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }.ag-grid-table__header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem; }.ag-grid-table__grid { min-height:0; flex:1; }
+.ag-grid-table { width:100%; max-width:100%; }
+.ag-grid-table__header { flex-wrap:wrap; }
+.ag-grid-table__grid { min-width:0; width:100%; }

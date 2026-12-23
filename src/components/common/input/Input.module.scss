@@ -1,0 +1,4 @@
+.input { display:grid; gap:.45rem; label { font-size:.875rem; font-weight:650; } input { width:100%; min-height:3rem; padding:.7rem .85rem; border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); background:var(--surface); font:inherit; &::placeholder { color:var(--placeholder); } &[aria-invalid=true] { border-color:var(--danger); } &:disabled { opacity:.6; } } }
+.input--error { color:var(--danger); font-size:.8rem; }.input__hint { color:var(--muted); font-size:.8rem; }
+
+.input, .input input { min-width:0; }

@@ -1,0 +1,3 @@
+import type { ProgressProps } from '@/types/Progress.type';
+import styles from './Progress.module.scss';
+export function Progress({ label, value, progress, status = 'success', subText }: ProgressProps) { const amount = Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : 0; return <div className={styles["progress"]}><div className={styles["progress__header"]}><span>{label}</span><strong>{value}</strong></div><div className={styles["progress__track"]} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={amount}><div className={`${styles["progress__bar"]} ${styles[`progress--${status}`]}`} style={{ width: `${amount}%` }}/></div>{subText && <small>{subText}</small>}</div>; }

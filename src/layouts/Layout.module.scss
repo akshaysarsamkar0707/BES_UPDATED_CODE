@@ -1,0 +1,1 @@
+.layout { min-height:100vh; display:flex; flex-direction:column; }.layout__main { flex:1; }.layout__skip { position:absolute; top:-100px; left:1rem; z-index:99; background:var(--surface); padding:1rem; &:focus { top:1rem; } }

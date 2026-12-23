@@ -1,0 +1,1 @@
+export interface FileUploadProps { onFileSelect?: (file: File) => void; onFilesSelect?: (files: File[]) => void; disabled?: boolean; label?: string; multiple?: boolean; accept?: string; maxFileSize?: number; className?: string }

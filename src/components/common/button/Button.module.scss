@@ -1,0 +1,4 @@
+.button { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:2.8rem; padding:.7rem 1.1rem; border:1px solid transparent; border-radius:var(--radius-sm); font:inherit; font-weight:600; cursor:pointer; transition:background .16s, transform .16s; &:disabled { opacity:.55; cursor:not-allowed; } &:not(:disabled):active { transform:translateY(1px); } }
+.button--primary { color:#fff; background:var(--accent); &:hover:not(:disabled) { background:var(--accent-hover); } }
+.button--secondary { color:var(--text); background:var(--surface); border-color:var(--border); &:hover:not(:disabled) { background:var(--surface-hover); } }
+.button--ghost { color:var(--muted); background:transparent; &:hover:not(:disabled) { background:var(--surface-hover); color:var(--text); } }

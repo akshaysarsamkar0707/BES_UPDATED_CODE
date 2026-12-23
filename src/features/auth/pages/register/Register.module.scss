@@ -1,0 +1,8 @@
+.register { display:grid; gap:14px; text-align:left; }
+.register__submit { width:100%; background:#06766a; color:white; &:hover:not(:disabled) { background:#055e54; } }
+.register__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:18px; font-size:.85rem; a, button { color:#06766a; font-weight:650; } button { border:0; background:none; padding:0; font:inherit; cursor:pointer; } }
+.register--error { color:#b83d4d; font-size:.85rem; margin:0; }
+.register--registration { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.register--full { grid-column:1/-1; }
+.register--success { color:#157e45; font-size:.9rem; }
+@media(max-width:560px) { .register--registration { grid-template-columns:1fr; } .register--full { grid-column:auto; } }

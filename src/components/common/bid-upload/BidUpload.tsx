@@ -1,0 +1,7 @@
+import type { BidUploadProps } from '@/types/BidUpload.type';
+import { Button } from '../button/Button';
+import { FileUpload } from '../file-upload/FileUpload';
+import { Stepper } from '../stepper/Stepper';
+import styles from './BidUpload.module.scss';
+const steps = ['Tender Analysis', 'Bid Analysis', 'PQ Scrutiny', 'Closing'].map((label) => ({ label }));
+export function BidUpload({ activeStep = 0, completed, isAnalyzing, selectedFiles = [], uploadError, onFilesSelect, onRemoveFile, onPreview, onStartAnalysis }: BidUploadProps) { return <section className={styles["bid-upload"]} aria-label="New evaluation upload"><h2>New Evaluation</h2><Stepper steps={steps} activeStep={activeStep} completed={completed} layout="inline"/><h3>Upload Tender File</h3><p>Choose PDF files or a ZIP of PDFs. Maximum file size: 25 MB.</p><FileUpload label="Browse Files" accept="application/pdf,.zip" multiple maxFileSize={25 * 1024 * 1024} disabled={isAnalyzing} onFilesSelect={onFilesSelect}/>{selectedFiles.length > 0 && <ul aria-label="Selected tender files">{selectedFiles.map((file, index) => <li key={`${file.name}-${index}`}>{file.name} <button type="button" disabled={isAnalyzing} onClick={() => onRemoveFile?.(index)} aria-label={`Remove ${file.name}`}>Remove</button></li>)}</ul>}{uploadError && <p role="alert">{uploadError}</p>}<div className={styles["bid-upload__actions"]}><Button type="button" variant="secondary" onClick={onPreview}>Preview</Button><Button type="button" loading={isAnalyzing} onClick={onStartAnalysis}>Start Analysis</Button></div></section>; }

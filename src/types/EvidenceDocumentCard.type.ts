@@ -1,0 +1,2 @@
+export interface EvidenceDocument { id: string | number; name: string; filePath?: string; previewUrl?: string; previewLoading?: boolean; previewError?: string; contentType?: string; status: 'approved' | 'rejected' | null }
+export interface EvidenceDocumentCardProps { document: EvidenceDocument; index?: number; isSelected?: boolean; className?: string; onSelect?: (document: EvidenceDocument) => void }

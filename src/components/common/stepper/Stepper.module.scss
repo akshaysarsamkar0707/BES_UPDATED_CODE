@@ -1,0 +1,3 @@
+.stepper { padding:0; margin:0; list-style:none; display:flex; gap:1rem; li { display:flex; align-items:center; gap:.5rem; font-size:.875rem; } }.stepper--stacked { flex-direction:column; }.stepper--inline { flex-wrap:wrap; }.stepper__marker { width:1.6rem; height:1.6rem; display:grid; place-items:center; border:1px solid var(--border); border-radius:50%; font-size:.75rem; }.stepper--active { border-color:var(--accent); color:var(--accent); }.stepper--done { background:var(--success); border-color:var(--success); color:#fff; }
+.stepper li { min-width:0; overflow-wrap:anywhere; }
+.stepper__marker { flex:0 0 1.6rem; }

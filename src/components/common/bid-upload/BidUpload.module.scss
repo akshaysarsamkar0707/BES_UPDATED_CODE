@@ -1,0 +1,4 @@
+.bid-upload { padding:1.5rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); h2 { margin-top:0; } p { color:var(--muted); } [role=alert] { color:var(--danger); } }.bid-upload__actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+.bid-upload { min-width:0; overflow-wrap:anywhere; }
+.bid-upload li { overflow-wrap:anywhere; }
+@media(max-width:480px) { .bid-upload { padding:1rem; } .bid-upload__actions { flex-direction:column; align-items:stretch; } }

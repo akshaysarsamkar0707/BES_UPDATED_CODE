@@ -1,0 +1,8 @@
+import type { StreamingProps } from '@/types/Streaming.type';
+import { Button } from '../button/Button';
+import { CommonLoader } from '../loader/CommonLoader';
+import { Stepper } from '../stepper/Stepper';
+import styles from './Streaming.module.scss';
+const defaultSteps = ['Tender Analysis', 'Bid Analysis', 'PQ Scrutiny', 'Closing'].map((label) => ({ label }));
+const hidden = ['tenderDocumentId', 'exreactedDocumentId', 'extractedDocumentId', 'Processing completed'];
+export function Streaming({ title = 'New Evaluation', steps = defaultSteps, activeStep = 0, completed, heading = 'Analyzing Tenders Document', description = 'Please wait while tender details are analyzed.', successTitle = 'Tender Successfully Analyzed', continueLabel = 'Continue To Tender Review', status = '', message, events = [], error, isComplete, continueLoading, className = '', onContinue }: StreamingProps) { const items = (events.length ? events : message ? [{ status, progress: 0, message }] : []).filter((item) => !hidden.includes(item.message.trim())); return <section className={`${styles["streaming"]} ${className}`} aria-label={title}><Stepper steps={steps} activeStep={activeStep} completed={completed} layout="inline"/><div><h3>{heading}</h3><p>{description}</p>{items.length > 0 && <ul aria-label="Analysis progress">{items.map((item, index) => <li key={`${index}-${item.message}`}>{item.message}</li>)}</ul>}{!isComplete && !error && <CommonLoader message="Analyzing..."/>}{error && <p role="alert">{error}</p>}{isComplete && !error && <p role="status">{successTitle}</p>}</div><Button type="button" disabled={!isComplete || !!error} loading={continueLoading} onClick={onContinue}>{continueLabel}</Button></section>; }

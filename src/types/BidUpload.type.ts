@@ -1,0 +1,1 @@
+export interface BidUploadProps { activeStep?: number; completed?: boolean; isAnalyzing?: boolean; selectedFiles?: File[]; uploadError?: string | null; onFilesSelect?: (files: File[]) => void; onRemoveFile?: (index: number) => void; onPreview?: () => void; onStartAnalysis?: () => void }

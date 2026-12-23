@@ -1,0 +1,3 @@
+.progress { display:grid; gap:.5rem; small { color:var(--muted); } }.progress__header { display:flex; justify-content:space-between; gap:1rem; font-size:.875rem; }.progress__track { height:.5rem; background:var(--border); border-radius:1rem; overflow:hidden; }.progress__bar { height:100%; border-radius:inherit; }.progress--success { background:var(--success); }.progress--warning { background:var(--warning); }.progress--danger { background:var(--danger); }
+.progress, .progress__header { min-width:0; }
+.progress__header { flex-wrap:wrap; overflow-wrap:anywhere; }

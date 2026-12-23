@@ -1,0 +1,4 @@
+.modal { padding:0; width:min(38rem,calc(100% - 2rem)); border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); color:var(--text); box-shadow:var(--shadow); &::backdrop { background:rgba(15,25,35,.55); } }.modal__header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding:1rem 1.25rem; h2 { margin:0; font-size:1.1rem; } button { background:none; border:0; color:inherit; cursor:pointer; } }.modal__body { padding:1.25rem; }
+.modal { max-width:calc(100% - 2rem); max-height:calc(100dvh - 2rem); overflow:auto; }
+.modal__header { gap:1rem; }
+.modal__body { min-width:0; overflow-wrap:anywhere; }
