@@ -121,3 +121,19 @@ test('password recovery requests do not activate the global loader', async () =>
   await Promise.all(requests);
   assert.equal(getActiveRequestCount(), 0);
 });
+
+
+test('session restoration can skip the fullscreen loader', async () => {
+  const pending = [];
+  globalThis.fetch = (_url, options) => new Promise((resolve) => pending.push({ resolve, options }));
+  const controller = new AbortController();
+  const userRequest = authService.userInfo(controller.signal, { skipGlobalLoader: true });
+  const refreshRequest = authService.refresh('refresh-token', { signal: controller.signal, skipGlobalLoader: true });
+  assert.equal(getActiveRequestCount(), 0);
+  assert.equal(pending[0].options.signal, controller.signal);
+  assert.equal(pending[1].options.signal, controller.signal);
+  pending[0].resolve(json({ SUCCESS: true, DATA: { userId: 1, personName: 'User', email: 'u@example.com' } }));
+  pending[1].resolve(json({ status: true, data: { token: 'new-token' } }));
+  await Promise.all([userRequest, refreshRequest]);
+  assert.equal(getActiveRequestCount(), 0);
+});

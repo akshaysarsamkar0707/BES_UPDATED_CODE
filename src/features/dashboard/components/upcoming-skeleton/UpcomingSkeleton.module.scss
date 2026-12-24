@@ -1,0 +1,8 @@
+.upcoming-skeleton { width:100%; min-width:0; border-radius:12px; background:#fff; box-shadow:0 8px 22px rgb(15 23 42 / 6%); }
+.upcoming-skeleton__title { padding:16px 26px 14px; border-bottom:1px solid #e7e7e7; color:#222; font-size:14px; font-weight:700; line-height:1.2; }
+.upcoming-skeleton__header, .upcoming-skeleton__row { display:grid; grid-template-columns:minmax(0,1fr) 112px; align-items:center; column-gap:18px; }
+.upcoming-skeleton__header { padding:12px 26px 8px; color:#078f81; font-size:12px; font-weight:700; line-height:1; }
+.upcoming-skeleton__list { display:grid; gap:10px; padding:0 26px 16px; }
+.upcoming-skeleton__row { min-height:28px; }
+.upcoming-skeleton__details { display:grid; gap:4px; min-width:0; }
+@media(max-width:560px) { .upcoming-skeleton__header,.upcoming-skeleton__row { grid-template-columns:minmax(0,1fr) 96px; } .upcoming-skeleton__title,.upcoming-skeleton__header { padding-inline:14px; } .upcoming-skeleton__list { padding-inline:14px; } }

@@ -1,0 +1,138 @@
+.mappingCriteriaPage {
+  --mapping-footer-height: 38px;
+
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f4f6f8;
+  border-top: 1px solid #d8dde3;
+}
+
+.scoreBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  border-bottom: 1px solid #d8dde3;
+  padding: 8px 16px;
+  background: #ffffff;
+}
+
+.scoreBar > strong {
+  flex: 1 1 300px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.scoreBar > div {
+  max-width: 100%;
+  margin-inline-start: auto;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.mappingCriteriaGrid {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: 300px minmax(0, 1fr) 290px;
+  overflow: hidden;
+}
+
+.bottomNavigation {
+  display: grid;
+  min-height: var(--mapping-footer-height);
+  grid-template-columns: 300px minmax(0, 1fr) 42px;
+  border-top: 1px solid #dde2e7;
+  background: #ffffff;
+}
+
+.previousStepButton,
+.nextStepButton,
+.arrowButton {
+  border: 0;
+  background: #ffffff;
+  color: #050505;
+  cursor: pointer;
+}
+
+.previousStepButton,
+.nextStepButton {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 12px;
+  text-align: left;
+}
+
+.previousStepButton {
+  border-right: 1px solid #edf0f3;
+}
+
+.previousStepButton span,
+.nextStepButton span {
+  color: #7f8791;
+  font-size: var(--font-size-xs);
+  line-height: 1.1;
+}
+
+.previousStepButton strong,
+.nextStepButton strong {
+  margin-top: 1px;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrowButton {
+  display: grid;
+  place-items: center;
+}
+
+.arrowButton i {
+  font-size: 14px;
+}
+
+@media (max-width: 1180px) {
+  .mappingCriteriaGrid {
+    grid-template-columns: 270px minmax(0, 1fr) 270px;
+  }
+
+  .bottomNavigation {
+    grid-template-columns: 270px minmax(0, 1fr) 42px;
+  }
+}
+
+@media (max-width: 920px) {
+  .mappingCriteriaGrid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .bottomNavigation {
+    grid-template-columns: 1fr 1fr 42px;
+  }
+
+  .scoreBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scoreBar > div {
+    margin-inline-start: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .scoreBar > strong {
+    flex: initial;
+  }
+}

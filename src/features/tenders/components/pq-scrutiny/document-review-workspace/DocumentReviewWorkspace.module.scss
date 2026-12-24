@@ -1,0 +1,150 @@
+.workspace {
+  --viewer-toolbar-height: var(--scrutiny-header-height, 52px);
+
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f4f6f8;
+}
+
+.documentToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--scrutiny-header-height, 64px);
+  padding: 0 20px;
+  border-bottom: 1px solid #dde2e7;
+  background: #ffffff;
+}
+
+.documentTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.documentTitle strong {
+  color: #050505;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.documentTitle span {
+  color: #858b94;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.toolbarActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconButton {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  place-items: center;
+  background: transparent;
+  color: #050505;
+  cursor: pointer;
+}
+
+.iconButton i {
+  font-size: 10px;
+}
+
+.iconButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.viewer {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+  background: #f4f6f8;
+}
+
+.viewerState {
+  align-self: center;
+  color: #525b66;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.viewer :global(.react-pdf__Document) {
+  display: flex;
+  justify-content: center;
+}
+
+.viewer :global(.react-pdf__Page) {
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #d9dde2;
+}
+
+.viewer :global(.react-pdf__Page canvas) {
+  display: block;
+}
+
+.pageControls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-self: flex-start;
+  gap: 8px;
+  margin-right: 12px;
+}
+
+.pageButton {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #d4d9df;
+  border-radius: 4px;
+  color: #111827;
+  background: #ffffff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pageButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.imagePreviewFrame {
+  display: flex;
+  justify-content: center;
+  align-self: flex-start;
+  transform-origin: top center;
+  transition: transform 140ms ease;
+}
+
+.extractedDocumentImage {
+  display: block;
+  width: min(620px, 100%);
+  height: auto;
+  border: 1px solid #d9dde2;
+  background: #ffffff;
+  object-fit: contain;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+@media (max-width: 920px) {
+  .workspace {
+    min-height: 680px;
+  }
+}

@@ -1,0 +1,333 @@
+.recent {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.recent__section-title {
+	margin: 0;
+	color: var(--color-black);
+	font-size: var(--font-size-lg);
+	font-weight: var(--font-weight-bold);
+	line-height: 1.2;
+}
+
+.recent__bid-list {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.recent__empty-text {
+	grid-column: 1 / -1;
+	padding: 18px 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-sm);
+	font-weight: var(--font-weight-medium);
+	text-align: center;
+}
+
+.recent__bid-card {
+	position: relative;
+	min-width: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 12px;
+	background: var(--color-white);
+	box-shadow: 0 8px 22px rgb(15 23 42 / 6%);
+	transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.recent__bid-card[role="button"] {
+	cursor: pointer;
+}
+
+.recent__bid-card[role="button"]:hover {
+	z-index: 2;
+	transform: scale(1.02);
+}
+
+.recent__bid-card[role="button"]:focus-visible {
+	outline: 2px solid var(--color-sidebar-active);
+	outline-offset: 2px;
+}
+
+.recent__bid-card :global(.p-card-body),
+.recent__bid-card :global(.p-card-content) {
+	padding: 0;
+}
+
+.recent__card-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	min-height: 52px;
+	padding: 13px 13px 8px;
+}
+
+.recent__title-group {
+	min-width: 0;
+	padding-right: 72px;
+}
+
+.recent__card-status-badge {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 1;
+	margin: 0;
+	min-width: 60px;
+	height: 20px;
+	font-size: var(--font-size-xs);
+}
+
+.recent__status-skeleton {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 1;
+	width: 60px;
+	height: 20px;
+	border-radius: 0 12px 0 10px;
+}
+
+.recent__bid-name-skeleton {
+	width: min(100%, 180px);
+	height: 11px;
+}
+
+.recent__bid-code-skeleton {
+	width: 120px;
+	height: 10px;
+}
+
+.recent__detail-skeleton {
+	width: 82px;
+	height: 9px;
+}
+
+.recent__bidder-skeleton {
+	width: 20px;
+	height: 10px;
+}
+
+.recent__metric-skeleton {
+	width: 34px;
+	height: 9px;
+}
+
+.recent__progress-skeleton {
+	width: 100%;
+	height: 6px;
+}
+
+.recent__sub-text-skeleton {
+	width: 48px;
+	height: 8px;
+}
+
+.recent__updated-skeleton {
+	width: 118px;
+	height: 9px;
+}
+
+.recent__open-button-skeleton {
+	width: 18px;
+	height: 18px;
+	border-radius: 5px;
+}
+
+.recent__bid-name,
+.recent__bid-code {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.recent__bid-name {
+	color: var(--color-text);
+	font-size: var(--font-size-sm);
+	font-weight: var(--font-weight-semibold);
+	line-height: 1.5;
+}
+
+.recent__bid-code {
+	margin-top: 3px;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-sm);
+	line-height: 1;
+}
+
+.recent__bid-details,
+.recent__progress-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	padding-inline: 13px;
+}
+
+.recent__bid-details {
+	padding-block: 5px 8px;
+}
+
+.recent__detail-item {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.recent__detail-label {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-xs);
+	line-height: 1;
+}
+
+.recent__detail-item strong {
+	color: var(--color-text);
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	line-height: 1;
+}
+
+.recent__bidder-item {
+	align-items: flex-end;
+}
+
+.recent__bidder-badge {
+	width: 42px;
+	height: 35px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--color-border);
+	border-radius: 9px;
+	background: var(--color-white);
+	color: var(--color-text) !important;
+	cursor: pointer;
+	padding: 0;
+	line-height: 1;
+}
+
+.recent__bidder-badge:hover,
+.recent__bidder-badge:focus {
+	background: #f8b400;
+	color: var(--color-white) !important;
+}
+
+.recent__bid-card[role="button"]:hover .recent__bidder-badge,
+.recent__bid-card[role="button"]:focus-visible .recent__bidder-badge {
+	border-color: #f8b400;
+	background: #f8b400;
+	color: var(--color-white) !important;
+}
+
+.recent__bidder-badge:disabled {
+	cursor: default;
+}
+
+.recent__bidder-badge span {
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-bold);
+}
+
+.recent__bidder-badge small {
+	margin-top: 3px;
+	font-size: 9px;
+	font-weight: var(--font-weight-medium);
+}
+
+.recent__progress-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+	padding-bottom: 10px;
+}
+
+.recent__metric-item {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.recent__metric-label {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-xs);
+	line-height: 1;
+}
+
+.recent__metric-value {
+	color: var(--color-text);
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	line-height: 1;
+}
+
+.recent__card-footer {
+	min-height: 29px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 0 13px;
+	border-top: 1px solid var(--color-border);
+}
+
+.recent__updated-text {
+	color: var(--color-text-subtle);
+	font-size: var(--font-size-xs);
+	white-space: nowrap;
+}
+
+.recent__updated-text strong {
+	margin-right: 5px;
+	color: var(--color-text-muted);
+	font-weight: var(--font-weight-semibold);
+}
+
+.recent__open-button {
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: 0;
+	border-radius: 5px;
+	background: var(--color-muted-surface);
+	box-shadow: none;
+}
+
+.recent__open-button :global(.p-button-icon) {
+	display: flex;
+}
+
+.recent__open-button img {
+	width: 18px;
+	height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.recent__bid-card {
+		transition: none;
+	}
+
+	.recent__bid-card[role="button"]:hover {
+		transform: none;
+	}
+}
+
+@media (max-width: 1100px) {
+	.recent__bid-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.recent__bid-list {
+		grid-template-columns: 1fr;
+	}
+
+	.recent__progress-grid {
+		gap: 8px;
+	}
+}

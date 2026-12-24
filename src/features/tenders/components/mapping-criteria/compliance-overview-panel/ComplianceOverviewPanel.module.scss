@@ -1,0 +1,290 @@
+.overviewPanel {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid #e0e4e8;
+  background: #ffffff;
+  color: #050505;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 12px;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.panelHeader h2,
+.criteriaSection h3,
+.criteriaSection p,
+.aiResultCard h3,
+.reasonLabel,
+.statusNote {
+  margin: 0;
+}
+
+.panelHeader h2 {
+  color: #050505;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.panelBody {
+  display: flex;
+  min-height: 0;
+  gap: 12px;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 10px 15px 12px;
+}
+
+.sectionLabel {
+  display: block;
+  color: #b3b5bd;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.criteriaSection {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.criteriaLabel {
+  font-size: 11px;
+}
+
+.criteriaSection h3,
+.criteriaSection p {
+  color: #050505;
+  font-family: Arial, Helvetica, "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.criteriaSection h3 {
+  font-weight: 600;
+}
+
+.criteriaSection p {
+  font-weight: 400;
+  white-space: pre-line;
+}
+
+.documentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.summaryStrip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  min-height: 36px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #f7f7f7;
+}
+
+.summaryItem {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #111827;
+  text-align: center;
+}
+
+.summaryItem strong {
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.summaryItem span {
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 7px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.documentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 8px;
+}
+
+.statusSection {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 9px;
+}
+
+.aiResultCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 7px;
+  border: 1px solid #009688;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.aiResultCard h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #050505;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.aiResultCard h3 i {
+  font-size: 10px;
+}
+
+.aiResultStatus {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #e4f5df;
+  color: #25921b;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.aiResultStatus img {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+
+.failedStatus {
+  background: #fde7e9;
+  color: #c92f3b;
+}
+
+.partialStatus {
+  background: #fff3cf;
+  color: #b06b00;
+}
+
+.statusNote {
+  color: #303030;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.reasonLabel {
+  color: #171717;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.overrideBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 0;
+}
+
+.overrideActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.passButton,
+.failButton {
+  display: inline-flex;
+  height: 25px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.passButton {
+  border: 1px solid #05a565;
+  background: #ffffff;
+  color: #05a565;
+}
+
+.failButton {
+  border: 1px solid #ff5555;
+  background: #ffffff;
+  color: #ee3737;
+}
+
+.passButton :global(.p-button-label),
+.failButton :global(.p-button-label) {
+  flex: 0 0 auto;
+  font-weight: inherit;
+}
+
+.passButton :global(.p-button-icon),
+.failButton :global(.p-button-icon) {
+  font-size: var(--font-size-xs);
+}
+
+.activeOverrideButton {
+  box-shadow: 0 0 0 2px rgb(17 24 39 / 12%);
+}
+
+.passButton.activeOverrideButton {
+  border-color: #05a565;
+  background: #05a565;
+  color: #ffffff;
+}
+
+.failButton.activeOverrideButton {
+  border-color: #ee3737;
+  background: #ee3737;
+  color: #ffffff;
+}
+
+.panelState {
+  margin: 0;
+  color: #667085;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@media (max-width: 920px) {
+  .overviewPanel {
+    min-height: 620px;
+    border-left: 0;
+    border-top: 1px solid #e0e4e8;
+  }
+}

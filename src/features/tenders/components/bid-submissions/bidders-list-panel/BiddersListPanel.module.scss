@@ -1,0 +1,308 @@
+.biddersPanel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-white);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 14px 0;
+}
+
+.titleGroup {
+  min-width: 0;
+}
+
+.titleGroup h2 {
+  margin: 0;
+  color: var(--color-black);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.titleGroup p {
+  margin: 3px 0 0;
+  color: var(--color-text-subtle);
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+.panelTools {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchBox {
+  display: flex;
+  width: 170px;
+  height: 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #d7dce3;
+  border-radius: 6px;
+  background: var(--color-white);
+  color: var(--color-text-subtle);
+}
+
+.searchBox i {
+  font-size: 10px;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--color-text);
+  font-size: 8px;
+}
+
+.searchBox input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.filterButton {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-white);
+  color: var(--color-black);
+  cursor: pointer;
+}
+
+.filterButton:hover {
+  background: var(--color-muted-surface);
+}
+
+.filterButton i {
+  font-size: 11px;
+}
+
+.compareButton {
+  display: inline-flex;
+  height: 28px;
+  min-width: 112px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: var(--color-sidebar-active);
+  color: var(--color-white);
+  font-size: 9px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  box-shadow: none;
+}
+
+.compareButton:enabled:hover,
+.compareButton:enabled:focus {
+  background: var(--color-sidebar-active);
+  color: var(--color-white);
+}
+
+.compareButton:disabled {
+  opacity: 0.55;
+}
+
+.compareButton :global(.p-button-icon) {
+  font-size: 10px;
+}
+
+.compareButton :global(.p-button-label) {
+  flex: 0 0 auto;
+  font-weight: inherit;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 18px 14px;
+  max-height: 420px;
+  align-content: start;
+  /* Cards keep their full height; the list scrolls instead. */
+  grid-auto-rows: max-content;
+}
+
+.cardGrid > * {
+  width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 16px;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.emptyBoxIcon {
+  width: 92px;
+  height: auto;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+
+.emptyState strong,
+.emptyState span {
+  display: block;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.deleteModal {
+  max-width: 360px;
+}
+
+.deleteModalBody {
+  padding: 18px;
+}
+
+.deleteConfirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.deleteIconWrap {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.deleteIconWrap i {
+  font-size: 17px;
+}
+
+.deleteConfirmation p {
+  margin: 0;
+  color: var(--color-black);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+}
+
+.deleteActions {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.deleteNoButton,
+.deleteYesButton {
+  display: inline-flex;
+  min-width: 84px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.deleteNoButton {
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.deleteNoButton:hover,
+.deleteNoButton:focus {
+  background: var(--color-muted-surface);
+  outline: none;
+}
+
+.deleteYesButton {
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: var(--color-white);
+}
+
+.deleteYesButton:hover,
+.deleteYesButton:focus {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  outline: none;
+}
+
+.deleteNoButton:disabled,
+.deleteYesButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+@media (max-width: 760px) {
+  .panelHeader {
+    flex-direction: column;
+  }
+
+  .panelTools {
+    width: 100%;
+  }
+
+  .searchBox {
+    flex: 1;
+    width: auto;
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.connectionNotice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 12px;
+  padding: 10px 14px;
+  border: 1px solid #f0c36d;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #6b4a00;
+  font-size: 13px;
+}

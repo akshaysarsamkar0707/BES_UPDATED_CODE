@@ -1,0 +1,169 @@
+.scrutinyPage {
+  --font-family-base: "Aeonik", "Segoe UI", Arial, Helvetica, sans-serif;
+  --scrutiny-header-height: 52px;
+  --scrutiny-footer-height: 38px;
+
+  display: flex;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f4f6f8;
+  border-top: 1px solid #d8dde3;
+}
+
+.scrutinyContent {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: 290px minmax(0, 1fr) 280px;
+  overflow: hidden;
+}
+
+.sidebarColumn {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid #d8dde3;
+  background: #ffffff;
+}
+
+.bidderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--scrutiny-header-height);
+  padding: 0 20px;
+  border-bottom: 1px solid #e2e5e9;
+}
+
+.bidderHeader h1,
+.bidderHeader p {
+  margin: 0;
+}
+
+.bidderHeader h1 {
+  color: #050505;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.bidderHeader p {
+  display: none;
+  margin-top: 4px;
+  color: #333942;
+  font-size: var(--font-size-sm);
+}
+
+.bidderHeader button {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  place-items: center;
+  background: transparent;
+  color: #111827;
+  cursor: pointer;
+}
+
+.bidderHeader i {
+  font-size: var(--font-size-sm);
+}
+
+.bottomNavigation {
+  display: grid;
+  min-height: var(--scrutiny-footer-height);
+  grid-template-columns: 290px minmax(0, 1fr) 42px;
+  border-top: 1px solid #dde2e7;
+  background: #ffffff;
+}
+
+.previousStepButton,
+.nextStepButton,
+.arrowButton {
+  border: 0;
+  background: #ffffff;
+  color: #050505;
+  cursor: pointer;
+}
+
+.previousStepButton:disabled,
+.nextStepButton:disabled,
+.arrowButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.previousStepButton,
+.nextStepButton {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 12px;
+  text-align: left;
+}
+
+.previousStepButton {
+  border-right: 1px solid #edf0f3;
+}
+
+.previousStepButton span,
+.nextStepButton span {
+  color: #7f8791;
+  font-size: var(--font-size-xs);
+  line-height: 1.1;
+}
+
+.previousStepButton strong,
+.nextStepButton strong {
+  margin-top: 1px;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrowButton {
+  display: grid;
+  place-items: center;
+}
+
+.arrowButton i {
+  font-size: 14px;
+}
+
+@media (max-width: 1180px) {
+  .scrutinyContent {
+    grid-template-columns: 260px minmax(0, 1fr) 260px;
+  }
+
+  .bottomNavigation {
+    grid-template-columns: 260px minmax(0, 1fr) 42px;
+  }
+}
+
+@media (max-width: 920px) {
+  .scrutinyContent {
+    grid-template-columns: 1fr;
+    overflow: hidden;
+  }
+
+  .bottomNavigation {
+    grid-template-columns: 1fr 1fr 42px;
+  }
+
+  .sidebarColumn {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid #d8dde3;
+  }
+}

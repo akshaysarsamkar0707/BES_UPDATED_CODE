@@ -129,6 +129,8 @@ export function ForgotPassword() {
                 type="password"
                 autoComplete="new-password"
                 minLength={6}
+                pattern=".*\S.*"
+                title="Enter at least 6 characters."
                 required
               />{" "}
               <Input

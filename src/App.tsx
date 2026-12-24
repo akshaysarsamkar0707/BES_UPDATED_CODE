@@ -10,6 +10,7 @@ import { setUnauthorizedHandler } from '@/services/api/http.service';
 import { useAuthStore } from '@/store/authStore';
 import { useTokenStore } from '@/store/tokenStore';
 import { useToastStore } from '@/store/toastStore';
+import { scheduleRequest } from '@/utils/scheduleRequest';
 
 export default function App() {
   const activeRequests = useActiveRequests();
@@ -27,7 +28,7 @@ export default function App() {
     async function initialize() {
       try {
         if (!tokens.accessToken && tokens.refreshToken) {
-          const response = await authService.refresh(tokens.refreshToken);
+          const response = await authService.refresh(tokens.refreshToken, { signal: controller.signal, skipGlobalLoader: true });
           const data = response.data ?? response.DATA ?? response;
           const token = data.accessToken ?? data.token;
           if (controller.signal.aborted) return;
@@ -36,7 +37,7 @@ export default function App() {
           useTokenStore.getState().setTokens(token, data.refreshToken ?? tokens.refreshToken);
         }
         if (!useTokenStore.getState().accessToken) { useAuthStore.getState().clear(); return; }
-        const user = await authService.userInfo(controller.signal);
+        const user = await authService.userInfo(controller.signal, { skipGlobalLoader: true });
         if (!controller.signal.aborted) useAuthStore.getState().setUser(user);
       } catch {
         if (controller.signal.aborted) return;
@@ -45,7 +46,7 @@ export default function App() {
         useToastStore.getState().add('Unable to restore your session. Please sign in again.', 'warning');
       }
     }
-    void initialize();
+    scheduleRequest(controller.signal, () => { void initialize(); });
     return () => controller.abort();
   }, []);
   return <BrowserRouter><Suspense fallback={routeLoader}><AppRoutes/></Suspense>{globalLoader}<Toast/></BrowserRouter>;

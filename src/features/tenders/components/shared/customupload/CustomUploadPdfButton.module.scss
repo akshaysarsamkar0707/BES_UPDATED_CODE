@@ -1,0 +1,32 @@
+.uploadButton :global(.p-button) {
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  color: #344054;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.uploadInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.uploadButton :global(.p-button:hover) {
+  background: #f9fafb;
+  border-color: #98a2b3;
+  color: #344054;
+}
+
+.uploadButton :global(.p-button:focus) {
+  box-shadow: 0 0 0 3px rgba(105, 65, 198, 0.15);
+}
+
+.uploadButton :global(.p-button:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

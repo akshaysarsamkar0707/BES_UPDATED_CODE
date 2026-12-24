@@ -1,1 +1,1 @@
-export { Eye, EyeOff, ArrowRight, CheckCircle2, AlertCircle, Info, AlertTriangle, X, LogOut, LayoutDashboard, ShieldCheck, Layers3, Sparkles, Menu, LockKeyhole, Mail, ArrowLeft } from 'lucide-react';
+export { Upload, Search, Network, ChartColumn, Home, FileText, Users, MessageSquare, PanelLeftClose, PanelLeftOpen, Eye, EyeOff, ArrowRight, ChevronRight, CheckCircle2, AlertCircle, Info, AlertTriangle, X, LogOut, LayoutDashboard, ShieldCheck, Layers3, Sparkles, Menu, LockKeyhole, Mail, ArrowLeft } from 'lucide-react';

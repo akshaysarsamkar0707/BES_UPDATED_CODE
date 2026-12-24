@@ -1,0 +1,29 @@
+.valueSkeleton {
+  display: block;
+  width: 1.5rem;
+  height: 0.7rem;
+  border-radius: 4px;
+  background: #e5e7eb;
+  overflow: hidden;
+  position: relative;
+}
+
+.valueSkeleton::after {
+  animation: skeletonShimmer 1.2s infinite;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 85%),
+    transparent
+  );
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translateX(-100%);
+}
+
+@keyframes skeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

@@ -1,0 +1,7 @@
+.recent-tender-skeleton { position:relative; display:grid; align-content:start; gap:12px; min-width:0; overflow:hidden; border-radius:12px; background:#fff; box-shadow:0 8px 22px rgb(15 23 42 / 6%); }
+.recent-tender-skeleton__status { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.recent-tender-skeleton__heading { display:grid; gap:5px; min-height:52px; padding:13px 13px 0; }
+.recent-tender-skeleton__details { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 13px; div { display:grid; gap:5px; } }
+.recent-tender-skeleton__metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; padding:0 13px 10px; div { display:grid; align-content:start; gap:5px; min-width:0; } }
+.recent-tender-skeleton__footer { min-height:29px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 13px; border-top:1px solid #e7e7e7; }
+@media(max-width:560px) { .recent-tender-skeleton__metrics { gap:8px; } }

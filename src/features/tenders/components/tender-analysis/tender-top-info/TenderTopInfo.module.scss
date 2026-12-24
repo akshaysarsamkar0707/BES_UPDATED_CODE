@@ -1,0 +1,314 @@
+.tenderTopInfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(360px, 1fr);
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.infoCard,
+.stepperCard {
+  box-sizing: border-box;
+  height: 60px;
+  padding: 6px 8px;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-white);
+  box-shadow: 0 2px 7px rgb(0 0 0 / 8%);
+}
+
+.infoCard :global(.p-card-body),
+.infoCard :global(.p-card-content),
+.stepperCard :global(.p-card-body),
+.stepperCard :global(.p-card-content) {
+  height: 100%;
+  padding: 0;
+}
+
+.clickableInfoCard {
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.clickableInfoCard:hover,
+.clickableInfoCard:focus-visible {
+  border-color: #d4d4d4;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+  outline: none;
+}
+
+.infoContent {
+  display: grid;
+  grid-template-columns:
+    minmax(210px, 1.6fr)
+    repeat(3, minmax(100px, 1fr))
+    56px;
+  align-items: center;
+  column-gap: 14px;
+  height: 100%;
+}
+
+.tenderIdentity {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+}
+
+.documentIcon {
+  display: inline-flex;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: var(--color-white);
+  color: #212529;
+  font-size: 13px;
+}
+
+.titleGroup {
+  min-width: 0;
+}
+
+.titleGroup h2 {
+  overflow: hidden;
+  margin: 0 0 3px;
+  color: #212529;
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titleGroup > span {
+  display: block;
+  overflow: hidden;
+  color: #797979;
+  font-size: 9px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titleSkeleton {
+  width: 150px;
+  height: 11px;
+}
+
+.codeSkeleton {
+  width: 92px;
+  height: 9px;
+}
+
+.metricsList {
+  display: contents;
+  margin: 0;
+}
+
+.metricItem {
+  min-width: 0;
+  margin: 0;
+}
+
+.metricItem dt {
+  overflow: hidden;
+  margin: 0 0 4px;
+  color: #797979;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metricItem dd {
+  overflow: hidden;
+  margin: 0;
+  color: #212529;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.valueSkeleton {
+  width: 105px;
+  height: 10px;
+}
+
+.biddersButton {
+  width: 56px;
+  min-width: 56px;
+  height: 42px;
+  justify-content: center;
+  align-self: center;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #f8b400 !important;
+  color: var(--color-white) !important;
+  box-shadow: none !important;
+}
+
+.biddersButton:hover,
+.biddersButton:focus {
+  background: #e5a300 !important;
+  color: var(--color-white) !important;
+}
+
+.biddersButton :global(.p-button-label) {
+  display: block;
+}
+
+.biddersContent {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1;
+  text-align: center;
+}
+
+.biddersContent strong {
+  display: flex;
+  justify-content: center;
+  color: inherit;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.bidderSkeleton {
+  width: 18px;
+  height: 10px;
+}
+
+.biddersContent span {
+  color: inherit;
+  font-size: 8px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+.reviewStepper {
+  --step-complete-color: var(--color-sidebar-active);
+  --step-active-color: #f8b400;
+  --step-pending-color: #808080;
+  --step-marker-size: 16px;
+  --step-active-marker-size: 16px;
+  --step-marker-border-width: 4px;
+  --step-wrapper-min-height: 18px;
+  --step-width: 82px;
+  --step-track-inset: calc(var(--step-width) / 2);
+  --step-inline-gap: 6px;
+  --step-label-color: #797979;
+  --step-label-font-size: 8px;
+  --step-label-font-weight: var(--font-weight-medium);
+
+  width: 100%;
+  justify-content: space-around;
+  gap: 4px;
+  margin: 6px 0 0;
+}
+
+@media (max-width: 1024px) {
+  .tenderTopInfo {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .infoCard {
+    height: auto;
+    padding: 12px;
+  }
+
+  .infoContent {
+    grid-template-columns: 1fr auto;
+    gap: 16px 12px;
+    height: auto;
+  }
+
+  .metricsList {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    order: 3;
+  }
+
+  .biddersButton {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .tenderTopInfo {
+    gap: 8px;
+  }
+
+  .stepperCard {
+    height: auto;
+    min-height: 60px;
+  }
+
+  .reviewStepper {
+    --step-width: 72px;
+    --step-track-inset: calc(var(--step-width) / 2);
+
+    width: calc(100% - 16px);
+  }
+}
+
+@media (max-width: 450px) {
+  .metricsList {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compact {
+  container-type: inline-size;
+}
+
+@container (max-width: 650px) {
+  .compact .infoCard {
+    height: auto;
+    padding: 12px;
+  }
+
+  .compact .infoContent {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .compact .metricsList {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    order: 3;
+  }
+
+  .compact .metricItem dt,
+  .compact .metricItem dd {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .compact .stepperCard {
+    display: none;
+  }
+}

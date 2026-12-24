@@ -1,5 +1,6 @@
 ﻿import { http } from "@/services/api/http.service";
 import { API_ENDPOINTS } from "@/services/api/apiEndpoints";
+import type { RequestOptions } from "@/types/api.types";
 import type { AuthActionResponse, LoginRequest, LoginResponse, RefreshResponse, RegisterRequest, User, UserInfoResponse,} from "../types/auth.types";
 
 const PUBLIC_REQUEST = { skipSessionExpiry: true, skipAuth: true };
@@ -17,8 +18,8 @@ async function login(input: LoginRequest): Promise<NonNullable<LoginResponse["da
   return response.data;
 }
 
-async function userInfo(signal?: AbortSignal): Promise<User> {
-  const response = await http.get<UserInfoResponse>(API_ENDPOINTS.auth.userInfo, { signal, skipSessionExpiry: true,});
+async function userInfo(signal?: AbortSignal, options?: Pick<RequestOptions, "skipGlobalLoader">): Promise<User> {
+  const response = await http.get<UserInfoResponse>(API_ENDPOINTS.auth.userInfo, { signal, skipSessionExpiry: true, ...options });
 
   if (!response?.SUCCESS || !response.DATA) {
     throw new Error(response?.message || response?.MESSAGE || "Unable to fetch user information.");
@@ -26,8 +27,8 @@ async function userInfo(signal?: AbortSignal): Promise<User> {
   return response.DATA;
 }
 
-async function refresh(refreshToken: string): Promise<RefreshResponse> {
-  const response = await http.post<RefreshResponse>(  API_ENDPOINTS.auth.refreshToken,  { refreshToken },  PUBLIC_REQUEST,);
+async function refresh(refreshToken: string, options?: Pick<RequestOptions, "signal" | "skipGlobalLoader">): Promise<RefreshResponse> {
+  const response = await http.post<RefreshResponse>(API_ENDPOINTS.auth.refreshToken, { refreshToken }, { ...PUBLIC_REQUEST, ...options });
   if (!response || response.status === false || response.SUCCESS === false) {
     throw new Error(response?.message || response?.MESSAGE || "Unable to refresh your session.");
   }

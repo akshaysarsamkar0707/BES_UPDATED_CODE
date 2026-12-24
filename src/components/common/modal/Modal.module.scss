@@ -2,3 +2,5 @@
 .modal { max-width:calc(100% - 2rem); max-height:calc(100dvh - 2rem); overflow:auto; }
 .modal__header { gap:1rem; }
 .modal__body { min-width:0; overflow-wrap:anywhere; }
+
+.modal[open] { position:fixed; inset:auto; top:50%; left:50%; transform:translate(-50%, -50%); }

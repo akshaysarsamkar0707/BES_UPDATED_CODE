@@ -11,6 +11,23 @@ export function setUnauthorizedHandler(handler: () => void) {
   onUnauthorized = handler;
 }
 
+export class ServiceUnavailableError extends Error {}
+
+export async function authenticatedGet(path: string, token?: string | null): Promise<Response> {
+  void token;
+  try {
+    return await http.get<Response>(path, {
+      skipGlobalLoader: true,
+      responseHandler: async (response) => response,
+    });
+  } catch (error) {
+    if (error instanceof ApiError && (error.status === 0 || error.status >= 500)) {
+      throw new ServiceUnavailableError(error.message);
+    }
+    throw error;
+  }
+}
+
 let refreshPromise: Promise<string> | null = null;
 
 async function refreshAccessToken(failedToken: string): Promise<string> {
@@ -97,6 +114,9 @@ async function executeRequest<T>( method: string, path: string, body?: unknown, 
       );
     }
   }
+  if (response.ok && options.responseHandler) {
+    return await options.responseHandler(response) as T;
+  }
   let text: string;
   try {
     text = await response.text();
@@ -179,6 +199,8 @@ export const http = {
     request<T>("PUT", path, body, options),
   patch: <T>(path: string, body?: unknown, options?: RequestOptions) =>
     request<T>("PATCH", path, body, options),
+  postStream: <T>(path: string, body: FormData, handler: (response: Response) => Promise<T>, options?: RequestOptions) =>
+    request<T>("POST", path, body, { ...options, responseHandler: handler }),
   delete: <T>(path: string, options?: RequestOptions) =>
     request<T>("DELETE", path, undefined, options),
 };

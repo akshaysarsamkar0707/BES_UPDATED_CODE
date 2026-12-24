@@ -1,0 +1,765 @@
+.compareSheetPage {
+  --footer-height: 38px;
+
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #f6f6f6;
+  border-top: 1px solid #dedede;
+}
+
+.tenderInfo {
+  flex: 0 0 auto;
+  padding: 8px 12px 0;
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px 8px;
+}
+
+.sheetHeader h1,
+.sheetHeader p {
+  margin: 0;
+}
+
+.sheetHeader h1 {
+  color: #111111;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sheetHeader p {
+  margin-top: 3px;
+  color: #898f98;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.headerActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.downloadButton,
+.closeButton {
+  height: 31px;
+  justify-content: center;
+  padding: 0 16px !important;
+  border-radius: 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.downloadButton {
+  min-width: 132px;
+  border: 1px solid #009b94 !important;
+  background: #009b94 !important;
+  color: #ffffff !important;
+}
+
+.downloadButton :global(.p-button-icon) {
+  font-size: 10px;
+}
+
+.closeButton {
+  min-width: 114px;
+  border: 1px solid #009b94 !important;
+  background: #ffffff !important;
+  color: #008b83 !important;
+}
+
+.sheetBody {
+  /* The ranking sits above, so the cards keep a usable height and the page scrolls. */
+  min-height: 560px;
+  flex: 1 0 560px;
+  overflow: hidden;
+  padding: 0 18px 0;
+}
+
+.comparisonScroller {
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 0 10px;
+  scrollbar-color: #97ddf7 #eef2f5;
+  scrollbar-width: thin;
+}
+
+.comparisonScroller::-webkit-scrollbar {
+  height: 8px;
+}
+
+.comparisonScroller::-webkit-scrollbar-track {
+  background: #eef2f5;
+  border-radius: 999px;
+}
+
+.comparisonScroller::-webkit-scrollbar-thumb {
+  background: #9cdef5;
+  border-radius: 999px;
+}
+
+.bidderRail {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  height: 100%;
+  gap: 12px;
+}
+
+.percentGroup {
+  display: flex;
+  width: max-content;
+  min-width: 286px;
+  flex: 0 0 auto;
+  flex-direction: column;
+}
+
+.green .bidderCard {
+  border-top-color: #009072;
+}
+
+.blue .bidderCard {
+  border-top-color: #0a8dff;
+}
+
+.orange .bidderCard {
+  border-top-color: #ffb000;
+}
+
+.red .bidderCard {
+  border-top-color: #ee2d41;
+}
+
+.percentGroupCards {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: repeat(var(--group-card-count, 1), 286px);
+  gap: 12px;
+}
+
+.bidderCard {
+  display: flex;
+  width: 286px;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dde2e7;
+  border-top: 4px solid #0a8dff;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.bidderCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 12px 11px;
+}
+
+.bidderCardHeader > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.bidderCardHeader span,
+.scoreBadge small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bidderCardHeader h2 {
+  max-width: 176px;
+  margin: 0 0 4px;
+  color: #111111;
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bidderCardHeader span {
+  display: block;
+  max-width: 176px;
+  color: #7f8791;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.scoreBadge {
+  display: flex;
+  width: 53px;
+  height: 39px;
+  flex: 0 0 53px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 7px;
+  background: #dfffcb;
+  color: #111111;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.scoreBadge small {
+  display: block;
+  max-width: 45px;
+  margin-top: 3px;
+  color: #236414;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.qualificationRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 20px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 9px;
+}
+
+.qualificationChip {
+  display: inline-flex;
+  height: 24px;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  border: 1px solid #e6ecef;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qualificationChip i {
+  color: #009b8f;
+  font-size: 9px;
+}
+
+.qualificationChip.approved {
+  border-color: #d9f4d1;
+  background: #f7fff4;
+  color: #178333;
+}
+
+.qualificationChip.rejected {
+  border-color: #ffd4d4;
+  background: #fff6f6;
+  color: #d63b3b;
+}
+
+.qualificationChip.pending,
+.qualificationChip.partial {
+  border-color: #ffe7ad;
+  background: #fffaf0;
+  color: #b66b00;
+}
+
+.commentButton {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #050505;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.commentButton i {
+  font-size: 9px;
+}
+
+.searchBox {
+  display: flex;
+  height: 23px;
+  align-items: center;
+  gap: 5px;
+  margin: 0 12px 8px;
+  padding: 0 8px;
+  border: 1px solid #e0e4e8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.searchBox i {
+  color: #9aa2ad;
+  font-size: 9px;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #111111;
+  font-size: 10px;
+}
+
+.searchBox input::placeholder {
+  color: #aab0b8;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+
+.tabs button {
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #7a838d;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.tabs .activeTab {
+  background: #d8f2ff;
+  color: #008bd5;
+  font-weight: 700;
+}
+
+.criteriaHeader,
+.criteriaList li,
+.documentRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px 32px;
+  align-items: center;
+  column-gap: 6px;
+}
+
+.criteriaHeader {
+  padding: 0 12px 8px;
+  color: #111111;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.criteriaHeader span:nth-child(2),
+.criteriaHeader span:nth-child(3) {
+  text-align: center;
+}
+
+.criteriaList,
+.documentList {
+  min-height: 0;
+  flex: 1;
+  margin: 0;
+  padding: 0 12px 13px;
+  overflow-y: auto;
+  scrollbar-color: #d2d8df transparent;
+  scrollbar-width: thin;
+}
+
+.criteriaList::-webkit-scrollbar,
+.documentList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.criteriaList::-webkit-scrollbar-track,
+.documentList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.criteriaList::-webkit-scrollbar-thumb,
+.documentList::-webkit-scrollbar-thumb {
+  background: #d4d8dd;
+  border-radius: 999px;
+}
+
+.criteriaList li,
+.documentList li {
+  min-height: 20px;
+  color: #272727;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.documentList:has(.documentRow) {
+  padding-inline-start: 27px;
+  list-style: decimal outside;
+}
+
+.documentList li {
+  padding-block: 3px;
+  overflow-wrap: anywhere;
+}
+
+.criteriaTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.criteriaTitle em {
+  flex: 0 0 auto;
+  color: #111111;
+  font-style: normal;
+}
+
+.statusIcon {
+  display: inline-grid;
+  width: 14px;
+  height: 14px;
+  margin: 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.statusIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.approved {
+  background: #5caf4c;
+  color: #ffffff;
+}
+
+.rejected {
+  background: #ffefef;
+  color: #e2505b;
+  outline: 1px solid #ff8991;
+}
+
+.pending {
+  background: #ffbd0a;
+  color: #ffffff;
+}
+
+.partial {
+  background: transparent;
+  color: #cf9400;
+}
+
+
+.emptyCriteria {
+  display: block !important;
+  padding: 10px 0;
+  color: #8b949e;
+  text-align: center;
+}
+
+.stateBlock {
+  display: grid;
+  height: 100%;
+  min-height: 220px;
+  place-items: center;
+  color: #6b7280;
+  font-size: 13px;
+  text-align: center;
+}
+
+.bottomNavigation {
+  display: grid;
+  min-height: var(--footer-height);
+  grid-template-columns: minmax(0, 1fr) 42px;
+  border-top: 1px solid #d3d8de;
+  background: #ffffff;
+}
+
+.nextStepButton,
+.arrowButton {
+  border: 0;
+  background: #ffffff;
+  color: #050505;
+  cursor: pointer;
+}
+
+.nextStepButton {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 12px;
+  text-align: left;
+}
+
+.nextStepButton span {
+  color: #7f8791;
+  font-size: 8px;
+  line-height: 1.1;
+}
+
+.nextStepButton strong {
+  margin-top: 1px;
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrowButton {
+  display: grid;
+  place-items: center;
+}
+
+.arrowButton i {
+  font-size: 14px;
+}
+
+.commentModal {
+  width: min(340px, calc(100vw - 32px));
+  max-width: none;
+  border-radius: 8px;
+}
+
+.commentModalBody {
+  padding: 0;
+}
+
+.commentPopup {
+  padding: 14px 18px 18px;
+  color: #050505;
+}
+
+.commentPopupHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.commentPopupHeader h2 {
+  margin: 0;
+  color: #050505;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.commentPopupHeader span {
+  display: inline-flex;
+  min-height: 16px;
+  align-items: center;
+  border-radius: 4px;
+  padding: 0 7px;
+  background: #eef0f2;
+  color: #59636e;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.commentPopupSection {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.commentPopupSection > span {
+  color: #a1a8b2;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.commentPopupSection strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.finalDecisionApproved {
+  color: #11a64b;
+}
+
+.finalDecisionRejected {
+  color: #e64646;
+}
+
+.commentPopupSection p {
+  margin: 0;
+  color: #050505;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.confirmationModal {
+  max-width: 360px;
+}
+
+.confirmationModalBody {
+  padding: 18px;
+}
+
+.confirmationContent p {
+  margin: 0;
+  color: #24272c;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.confirmationActions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.confirmationNoButton,
+.confirmationYesButton {
+  height: 32px;
+  min-width: 86px;
+  justify-content: center;
+  border-radius: 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.confirmationNoButton {
+  border: 1px solid #cfd6dd !important;
+  background: #ffffff !important;
+  color: #4f5965 !important;
+}
+
+.confirmationYesButton {
+  border: 1px solid #009b94 !important;
+  background: #009b94 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 1024px) {
+  .sheetHeader {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 700px) {
+  .sheetHeader {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .downloadButton,
+  .closeButton {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .sheetBody {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .bottomNavigation {
+    grid-template-columns: minmax(0, 1fr) 42px;
+  }
+}
+
+.marksRow {
+  padding: 8px 12px;
+}
+
+.marksTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.marksTable th,
+.marksTable td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #edf0f3;
+  text-align: left;
+  vertical-align: top;
+}
+
+.marksTable thead th {
+  color: #61706a;
+  font-weight: 500;
+}
+
+.marksTable tbody th {
+  font-weight: 400;
+}
+
+.marksTable tbody button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.marksTable tbody button:hover {
+  text-decoration: underline;
+}
+
+.marksTable i {
+  margin-left: 4px;
+  color: #a86d00;
+  font-size: 10px;
+}
+
+.bidderCard.selectedCard {
+  border-color: #11875d;
+  box-shadow: 0 0 0 2px #11875d;
+}
+
+.bidderCard.qualifiedCard {
+  border-color: #c3ccd5;
+}
+
+.bidderCard.rejectedCard {
+  border-color: #ee2d41;
+}
+
+/* Above the tender's technical gate. */
+.bidderCard.metGateCard {
+  border-color: #9fd9c6;
+  border-top-color: #009072;
+}

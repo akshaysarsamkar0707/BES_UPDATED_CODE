@@ -1,0 +1,50 @@
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  min-width: 0;
+  color: #1d2a24;
+  text-align: left;
+}
+
+.score dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 0;
+}
+
+.score dt {
+  color: #66756e;
+  font-size: var(--font-size-xs);
+}
+
+.score dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.score dd strong {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.score dd em {
+  color: #66756e;
+  font-size: var(--font-size-sm);
+}
+
+.score dd small {
+  margin-left: 4px;
+  color: #66756e;
+  font-size: var(--font-size-sm);
+}
+
+.score dd .pass { color: #0b7a57; }
+.score dd .fail { color: #b3261e; }
+.score dd .pending { color: #8a6100; }

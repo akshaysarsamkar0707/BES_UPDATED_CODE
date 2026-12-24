@@ -1,0 +1,312 @@
+.uploadPanel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 14px 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-white);
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--color-black);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.header p {
+  margin: 3px 0 14px;
+  color: var(--color-text-subtle);
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--color-black);
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.uploadGroup {
+  min-width: 0;
+}
+
+.dropzone {
+  display: flex;
+  min-height: 130px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px;
+  border: 1px dotted var(--color-sidebar-active);
+  border-radius: 6px;
+  background: #f5fffb;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.dropzone > i {
+  margin-bottom: 12px;
+  color: var(--color-sidebar-active);
+  font-size: 22px;
+}
+
+.dropzone strong {
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.dropzone span {
+  margin-top: 4px;
+  color: var(--color-text-subtle);
+  font-size: 8px;
+  line-height: 1;
+}
+
+.browseButton {
+  display: inline-flex;
+  margin-top: 18px;
+}
+
+.browseButton :global(.p-fileupload-basic) {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+}
+
+.browseButton :global(.p-fileupload-filename) {
+  display: none;
+}
+
+.browseButton :global(.p-fileupload-choose) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.browseButton :global(.p-button) {
+  display: inline-flex;
+  min-width: 80px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-color: var(--color-sidebar-active);
+  border-radius: 4px;
+  background: var(--color-white);
+  color: var(--color-sidebar-active);
+  font-size: 8px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.browseButton :global(.p-button-icon-left),
+.browseButton :global(.p-button-icon) {
+  display: none;
+}
+
+.browseButton :global(.p-button-label) {
+  flex: 0 0 auto;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.browseButton :global(.p-button:hover),
+.browseButton :global(.p-button:focus) {
+  background: #effff9;
+  border-color: var(--color-sidebar-active);
+  color: var(--color-sidebar-active);
+  box-shadow: none;
+}
+
+.uploads {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.uploadItem {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  min-height: 37px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-white);
+}
+
+.fileIcon {
+  display: inline-flex;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 5px;
+  background: #fffbeb;
+  color: #f8b400;
+}
+
+.fileIcon i {
+  font-size: 11px;
+}
+
+.fileText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fileText strong,
+.fileText span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileText strong {
+  color: var(--color-text);
+  font-size: 9px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.fileText span {
+  color: var(--color-text-subtle);
+  font-size: 8px;
+  line-height: 1;
+}
+
+.removeFileButton {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+}
+
+.removeFileButton:hover,
+.removeFileButton:focus {
+  background: #fef2f2;
+  color: var(--color-danger);
+}
+
+.removeFileButton i {
+  font-size: 8px;
+}
+
+.validationMessage {
+	margin: 10px 0 0;
+	color: var(--color-danger);
+	font-size: 9px;
+	line-height: 1.3;
+}
+
+.analyzeButton {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  margin-top: auto;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--color-sidebar-active);
+  color: var(--color-white);
+  box-shadow: none;
+	transition: box-shadow 500ms ease;
+}
+
+.analyzeButton::before {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border-radius: inherit;
+	background: #000;
+	content: "";
+	opacity: 0;
+	transition: opacity 500ms ease;
+}
+
+.analyzeButton:hover:not(:disabled),
+.analyzeButton:focus-visible:not(:disabled) {
+  color: var(--color-white);
+}
+
+.analyzeButton:hover:not(:disabled)::before,
+.analyzeButton:focus-visible:not(:disabled)::before {
+	opacity: 1;
+}
+
+.analyzeContent {
+	position: relative;
+	z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: inherit;
+  font-size: 9px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+.analyzeContent .pi-sparkles {
+  font-size: 9px;
+	transform-origin: center;
+}
+
+.analyzeButton:hover:not(:disabled) .analyzeContent .pi-sparkles,
+.analyzeButton:focus-visible:not(:disabled) .analyzeContent .pi-sparkles {
+	animation: sparkleHover 850ms ease-in-out infinite alternate;
+}
+
+@keyframes sparkleHover {
+	from {
+		transform: rotate(0deg) scale(1);
+		filter: brightness(1);
+	}
+
+	to {
+		transform: rotate(90deg) scale(1.35);
+		filter: brightness(1.35);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.analyzeButton,
+	.analyzeButton::before,
+	.analyzeContent .pi-sparkles {
+		transition: none;
+	}
+
+	.analyzeButton:hover:not(:disabled) .analyzeContent .pi-sparkles,
+	.analyzeButton:focus-visible:not(:disabled) .analyzeContent .pi-sparkles {
+		animation: none;
+	}
+}

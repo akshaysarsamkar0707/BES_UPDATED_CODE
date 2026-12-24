@@ -4,7 +4,7 @@ import styles from "./PasswordField.module.scss";
 import { Input } from "@/components/common/input/Input";
 import type { PasswordFieldProps } from '../../types/PasswordField.type';
 
-export function PasswordField({ autoComplete, minLength }: PasswordFieldProps) {
+export function PasswordField({ autoComplete, minLength, pattern, title }: PasswordFieldProps) {
   const [visible, setVisible] = useState(false);
 
   return (
@@ -16,6 +16,8 @@ export function PasswordField({ autoComplete, minLength }: PasswordFieldProps) {
         placeholder="Enter your password"
         autoComplete={autoComplete}
         minLength={minLength}
+        pattern={pattern}
+        title={title}
         required
       />
       <button

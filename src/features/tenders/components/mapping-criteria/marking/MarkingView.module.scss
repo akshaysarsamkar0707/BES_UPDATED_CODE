@@ -1,0 +1,294 @@
+.row {
+  display: grid;
+  width: 100%;
+  flex: 0 0 auto;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  padding: 8px;
+  border: 0;
+  border-inline-start: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #050505;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.selected {
+  border-inline-start-color: #008d82;
+  background: #eef2f7;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #c3ccd5;
+}
+
+.MET .dot { background: #11875d; }
+.REVIEW .dot { background: #d68b00; }
+.ZERO .dot { background: #c0392b; }
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* A clause title runs to a paragraph; the row shows its first two lines. */
+.twoLines {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* A clause's status with its marks under it. */
+.valueStack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.clauseMarks {
+  font-size: 13px;
+}
+
+.value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sub {
+  grid-column: 2 / -1;
+  color: #61706a;
+  overflow-wrap: anywhere;
+}
+
+.REVIEW .sub { color: #8a5a00; }
+
+.total {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 10px 4px 12px;
+  border-top: 1px solid #edf0f3;
+  font-size: 11px;
+}
+
+.total strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: #e6ebf0;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #11875d;
+}
+
+.bar .short { background: #c0392b; }
+
+.bar b {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  background: #050505;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.panel h3,
+.panel h4,
+.panel p {
+  margin: 0;
+}
+
+.panel h3 { font-size: 13px; }
+
+.panel .awardedMarks {
+  margin-block: 4px;
+  color: #61706a;
+}
+
+.awardedMarks strong {
+  color: #050505;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel h4 {
+  color: #61706a;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  padding: 7px 0;
+  border-bottom: 1px solid #eef1f4;
+  overflow-wrap: anywhere;
+}
+
+.facts li > span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.excluded strong,
+.excluded > span > b {
+  color: #8a96a3;
+  text-decoration: line-through;
+}
+
+.panel q {
+  display: block;
+  color: #61706a;
+}
+
+.warn { color: #8a5a00; }
+.bad { color: #c0392b; }
+.muted { color: #61706a; }
+
+.page,
+.link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #00776e;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.figures dt { color: #61706a; }
+
+.figures dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.officerFooter {
+  flex: 0 0 auto;
+  max-height: 60%;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border-top: 1px solid #eef1f4;
+  padding: 10px 15px 12px;
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+}
+
+/* The officer's marks above the pass / fail decision. */
+.officerStack {
+  gap: 14px;
+}
+
+.officerStack > form + .form {
+  border-top: 1px solid #eef1f4;
+  padding-top: 12px;
+}
+
+.form label {
+  display: grid;
+  gap: 3px;
+  color: #61706a;
+}
+
+.form input,
+.form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cdd9d3;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #050505;
+  font: inherit;
+  font-size: 12px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button {
+  border: 1px solid #cdd9d3;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 6px 14px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.primary {
+  border-color: #11875d;
+  background: #11875d;
+  color: #ffffff;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.alert {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fff8e8;
+  color: #6b4a00;
+  font-size: 11px;
+}
+
+.members {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.members th,
+.members td {
+  padding: 4px 6px 4px 0;
+  border-bottom: 1px solid #eef1f4;
+  text-align: left;
+}

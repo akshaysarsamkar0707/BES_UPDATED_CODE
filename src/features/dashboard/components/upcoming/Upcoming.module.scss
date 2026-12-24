@@ -1,0 +1,135 @@
+.upcoming {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: 0 8px 22px rgb(15 23 42 / 6%);
+}
+
+.upcoming :global(.p-card-body),
+.upcoming :global(.p-card-content) {
+  padding: 0;
+}
+
+.upcoming__card-title {
+  margin: 0;
+  padding: 16px 26px 14px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.upcoming__table-header,
+.upcoming__deadline-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: center;
+  column-gap: 18px;
+}
+
+.upcoming__table-header {
+  padding: 12px 26px 8px;
+  color: var(--color-sidebar-active);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.upcoming__deadline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 26px 16px;
+}
+
+.upcoming__deadline-row {
+  min-height: 28px;
+}
+
+.upcoming__bid-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.upcoming__bid-name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming__bid-code {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming__date-text {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 5px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.upcoming__date-text i {
+  color: #e86f2d;
+  font-size: var(--font-size-xs);
+}
+
+.upcoming__bid-name-skeleton {
+  width: min(100%, 220px);
+  height: 12px;
+}
+
+.upcoming__bid-code-skeleton {
+  width: min(100%, 132px);
+  height: 10px;
+}
+
+.upcoming__date-skeleton {
+  width: 76px;
+}
+
+.upcoming__empty-text {
+  display: block;
+  padding: 8px 0 2px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .upcoming__table-header,
+  .upcoming__deadline-row {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+
+  .upcoming__card-title {
+    padding-inline: 14px;
+  }
+
+  .upcoming__table-header {
+    padding-inline: 14px;
+  }
+
+  .upcoming__deadline-list {
+    padding-inline: 14px;
+  }
+}

@@ -1,0 +1,325 @@
+.workflow {
+  width: 100%;
+  border: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-white);
+  box-shadow: 0 7px 18px rgb(15 23 42 / 6%);
+}
+
+.workflow :global(.p-card-body),
+.workflow :global(.p-card-content) {
+  padding: 0;
+}
+
+.workflow__workflow-content {
+  padding: 0;
+}
+
+.workflow__card-title {
+  margin: 0;
+  padding: 12px 14px 9px;
+  border-bottom: 1px solid var(--color-border-soft);
+  color: var(--color-sidebar-active);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.workflow__bid-panel {
+  background: var(--color-white);
+}
+
+.workflow__bid-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px 7px;
+}
+
+.workflow__bid-title-group {
+  min-width: 0;
+}
+
+.workflow__bid-title {
+  display: block;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflow__bid-code {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.workflow__title-skeleton {
+  width: min(100%, 240px);
+  height: 14px;
+}
+
+.workflow__code-skeleton {
+  width: 132px;
+  height: 10px;
+}
+
+.workflow__resume-button {
+  min-width: 66px;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #050505;
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: none;
+}
+
+.workflow__resume-button:hover,
+.workflow__resume-button:focus {
+  background: #050505;
+  color: var(--color-white);
+}
+
+.workflow__resume-button :global(.p-button-icon-left) {
+  margin-right: 5px;
+  font-size: var(--font-size-xs);
+}
+
+.workflow__status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 14px;
+  align-items: center;
+  margin: 0 18px 10px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 7px;
+}
+
+.workflow__status-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.workflow__status-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.workflow__status-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+.workflow__status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.workflow--status-complete {
+  background: var(--color-sidebar-active);
+}
+
+.workflow--status-progress {
+  background: #f8b400;
+}
+
+.workflow__status-value-skeleton {
+  width: 74px;
+  height: 10px;
+}
+
+.workflow__status-badge {
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  background: #f8b400;
+  color: var(--color-white);
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1;
+  text-align: center;
+}
+
+.workflow__status-badge:hover,
+.workflow__status-badge:focus-visible {
+  background: #e5a300;
+}
+
+.workflow__status-badge:focus-visible {
+  outline: 2px solid #050505;
+  outline-offset: 2px;
+}
+
+.workflow__status-badge strong {
+  display: block;
+  width: 100%;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.workflow__status-badge span {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.workflow__status-badge-skeleton {
+  width: 44px;
+  min-width: 44px;
+  height: 46px;
+  justify-self: end;
+  border-radius: 10px;
+}
+
+.workflow__workflow-stepper {
+  --step-complete-color: var(--color-sidebar-active);
+  --step-active-color: #f8b400;
+  --step-pending-color: #818181;
+  --step-line-color: #b7b7b7;
+  --step-marker-size: 19px;
+  --step-active-marker-size: 19px;
+  --step-marker-border-width: 2px;
+  --step-track-top: 9px;
+  --step-width: 96px;
+  --step-track-inset: calc(var(--step-width) / 2);
+  --step-gap: 4px;
+  --step-label-color: var(--color-black);
+  --step-label-font-size: var(--font-size-xs);
+  --step-label-font-weight: var(--font-weight-medium);
+
+  width: calc(100% - 84px);
+  justify-content: space-between;
+  gap: 0;
+  margin: 0 auto 11px;
+  padding-top: 3px;
+}
+
+.workflow__workflow-stepper :global(.pi-check) {
+  font-size: 9px;
+}
+
+.workflow__card-footer {
+  min-height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.workflow__updated-text {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.workflow__updated-text strong {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.workflow__updated-skeleton {
+  width: 136px;
+  height: 10px;
+}
+
+.workflow__open-button {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--color-muted-surface);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+.workflow__open-button,
+.workflow__open-button {
+  background: var(--color-border-soft);
+  color: var(--color-text);
+}
+
+.workflow__open-button :global(.p-button-icon) {
+  font-size: var(--font-size-xs);
+}
+
+.workflow__open-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: block;
+}
+
+.workflow__open-button-skeleton {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+@media (max-width: 900px) {
+  .workflow__status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflow__status-badge {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .workflow__bid-header {
+    flex-direction: column;
+  }
+
+  .workflow__status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow__status-badge {
+    grid-column: auto;
+    justify-self: start;
+  }
+
+  .workflow__workflow-stepper {
+    --step-width: 72px;
+
+    width: calc(100% - 16px);
+    margin-inline: auto;
+  }
+}

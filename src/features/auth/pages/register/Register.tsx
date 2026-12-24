@@ -57,7 +57,7 @@ export function Register() {
           <Input label="Company name" name="companyName" placeholder="Enter your company name" autoComplete="organization" pattern=".*\S.*" required />
           <Input label="Email address" name="email" type="email" placeholder="Enter your email" autoComplete="email" required />
           <Input label="Mobile number" name="mobileNumber" type="tel" inputMode="numeric" placeholder="Enter your mobile number" autoComplete="tel" pattern="[0-9]{4,15}" maxLength={15} title="Enter 4 to 15 digits." required />
-          <PasswordField autoComplete="new-password" minLength={6} />
+          <PasswordField autoComplete="new-password" minLength={6} pattern=".*\S.*" title="Enter at least 6 characters." />
           <Input label="Confirm password" name="confirmPassword" type="password" placeholder="Re-enter your password" autoComplete="new-password" minLength={6} required />
           {error && <p className={`${styles["register--error"]} ${styles["register--full"]}`} role="alert">{error}</p>}
           <Button className={`${styles["register__submit"]} ${styles["register--full"]}`} type="submit" loading={loading}>Create account</Button>

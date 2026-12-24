@@ -1,0 +1,212 @@
+.viewerPanel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f4f6f8;
+}
+
+.documentScan {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 10px 6px;
+  border-bottom: 1px solid #e6eaee;
+  background: #ffffff;
+}
+
+.documentScanTitle {
+  color: #747b84;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.detectedPages {
+  display: flex;
+  min-width: 0;
+  gap: 3px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.detectedPage {
+  display: inline-flex;
+  min-width: 30px;
+  height: 16px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 3px;
+  background: #b9e6d6;
+  color: #56635d;
+  font-size: 8px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.activeDetectedPage {
+  background: #13a879;
+  color: #ffffff;
+}
+
+.detectedPage:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.viewerToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--viewer-toolbar-height, 44px);
+  padding: 0 30px;
+  border-bottom: 1px solid #dde2e7;
+  background: #ffffff;
+}
+
+.documentTitle {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.documentTitle strong {
+  overflow: hidden;
+  color: #050505;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.documentTitle span {
+  color: #858b94;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.toolbarActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pageActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  border-right: 1px solid #dde2e7;
+}
+
+.iconButton,
+.pageIconButton {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  place-items: center;
+  background: transparent;
+  color: #050505;
+  cursor: pointer;
+}
+
+.pageIconButton {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #d4d9df;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.iconButton i,
+.pageIconButton i {
+  font-size: 10px;
+}
+
+.iconButton:disabled,
+.pageIconButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.viewer {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+  background: #f4f6f8;
+  scroll-behavior: smooth;
+}
+
+.viewerState {
+  align-self: center;
+  color: #525b66;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.viewer :global(.react-pdf__Document) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  justify-content: center;
+  width: 100%;
+}
+
+.viewer :global(.react-pdf__Page) {
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #d9dde2;
+}
+
+.viewer :global(.react-pdf__Page canvas) {
+  display: block;
+  max-width: none;
+  image-rendering: auto;
+}
+
+.pdfPageWrap {
+  display: flex;
+  justify-content: center;
+  scroll-margin-top: 24px;
+}
+
+.imagePreviewFrame {
+  display: flex;
+  justify-content: center;
+  align-self: flex-start;
+  transform-origin: top center;
+  transition: transform 140ms ease;
+}
+
+.extractedDocumentImage {
+  display: block;
+  width: min(620px, 100%);
+  height: auto;
+  border: 1px solid #d9dde2;
+  background: #ffffff;
+  object-fit: contain;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+@media (max-width: 920px) {
+  .viewerPanel {
+    min-height: 620px;
+  }
+}

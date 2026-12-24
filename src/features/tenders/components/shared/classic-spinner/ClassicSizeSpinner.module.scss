@@ -1,0 +1,41 @@
+.loader {
+  --spinner-weak: rgb(0 0 0 / 25%);
+  --spinner-mid: rgb(0 0 0 / 50%);
+  --spinner-strong: rgb(0 0 0 / 75%);
+  --spinner-solid: rgb(0 0 0 / 100%);
+
+  width: 14px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    transparent 0deg,
+    var(--spinner-weak) 45deg,
+    var(--spinner-strong) 155deg,
+    var(--spinner-solid) 255deg,
+    transparent 330deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  animation: l23 1.2s linear infinite;
+}
+
+.loaderWhite {
+  --spinner-weak: rgb(255 255 255 / 25%);
+  --spinner-mid: rgb(255 255 255 / 50%);
+  --spinner-strong: rgb(255 255 255 / 75%);
+  --spinner-solid: rgb(255 255 255 / 100%);
+}
+
+.loaderSuccess {
+  --spinner-weak: rgb(6 118 71 / 25%);
+  --spinner-mid: rgb(6 118 71 / 50%);
+  --spinner-strong: rgb(6 118 71 / 75%);
+  --spinner-solid: rgb(6 118 71 / 100%);
+}
+
+@keyframes l23 {
+  100% {
+    transform: rotate(1turn);
+  }
+}

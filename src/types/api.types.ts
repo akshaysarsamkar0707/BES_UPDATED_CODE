@@ -6,6 +6,7 @@ export interface RequestOptions {
   skipSessionExpiry?: boolean;
   skipAuth?: boolean;
   skipGlobalLoader?: boolean;
+  responseHandler?: (response: Response) => Promise<unknown>;
 }
 export class ApiError extends Error {
   constructor(
